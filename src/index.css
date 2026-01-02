@@ -1,0 +1,398 @@
+.app { /* Styles for the main app container */
+  height: 100vh; /* Sets the height to 100% of the viewport height */
+  display: flex; /* Uses flexbox layout */
+  justify-content: center; /* Centers content horizontally */
+  align-items: center; /* Centers content vertically */
+}
+
+.chat-container { /* Styles for the chat container */
+  width: 420px; /* Sets fixed width */
+  height: 600px; /* Sets fixed height */
+  background: #ffffff; /* White background color */
+  border-radius: 14px; /* Rounded corners */
+  display: flex; /* Uses flexbox layout */
+  flex-direction: column; /* Arranges children vertically */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Adds shadow effect */
+
+  position: relative; /* Positions relative to normal flow */
+  z-index: 10; /* Sets stacking order above other elements */
+}
+
+.chat-header { /* Styles for the chat header */
+  position: relative; /* Positions relative to normal flow */
+  padding: 16px; /* Adds padding inside */
+  background: #2e2e2e; /* Dark background color */
+  color: #f9b233; /* Yellow text color */
+  font-weight: 600; /* Semi-bold font weight */
+  border-radius: 14px 14px 0 0; /* Rounded top corners */
+  text-align: center; /* Centers text */
+  overflow: hidden; /* Hides overflowing content */
+}
+
+.chat-messages { /* Styles for the chat messages area */
+  flex: 1; /* Takes up remaining space */
+  padding: 16px; /* Adds padding inside */
+  overflow-y: auto; /* Allows vertical scrolling */
+  display: flex; /* Uses flexbox layout */
+  flex-direction: column; /* Arranges children vertically */
+  gap: 10px; /* Space between messages */
+}
+
+.message { /* Styles for individual messages */
+  max-width: 75%; /* Limits width to 75% of container */
+  padding: 10px 14px; /* Adds padding inside */
+  border-radius: 12px; /* Rounded corners */
+  font-size: 14px; /* Font size */
+  line-height: 1.4; /* Line height for readability */
+}
+
+.message.bot { /* Styles for bot messages */
+  background: #f1f1f1; /* Light gray background */
+  align-self: flex-start; /* Aligns to the left */
+}
+
+.message.user { /* Styles for user messages */
+  background: #f9b233; /* Yellow background */
+  color: #000; /* Black text */
+  align-self: flex-end; /* Aligns to the right */
+}
+
+.chat-input { /* Styles for the chat input area */
+  display: flex; /* Uses flexbox layout */
+  padding: 12px; /* Adds padding inside */
+  gap: 8px; /* Space between input and button */
+  border-top: 1px solid #eee; /* Top border */
+}
+
+.chat-input input { /* Styles for the input field */
+  flex: 1; /* Takes up remaining space */
+  padding: 10px; /* Adds padding inside */
+  border-radius: 8px; /* Rounded corners */
+  border: 1px solid #ccc; /* Light border */
+  outline: none; /* Removes default outline */
+}
+
+.chat-input button { /* Styles for the send button */
+  background: #2e2e2e; /* Dark background */
+  color: #f9b233; /* Yellow text */
+  border: none; /* No border */
+  padding: 0 16px; /* Horizontal padding */
+  border-radius: 8px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  font-weight: 600; /* Semi-bold font weight */
+}
+
+.chat-input button:hover { /* Hover styles for send button */
+  opacity: 0.9; /* Slightly transparent */
+}
+
+.typing-indicator { /* Styles for typing indicator */
+  font-size: 13px; /* Smaller font size */
+  color: #888; /* Gray text */
+  margin-top: 6px; /* Top margin */
+  align-self: flex-start; /* Aligns to the left */
+}
+
+.typing-indicator span { /* Styles for typing dots */
+  animation: blink 1.4s infinite both; /* Blinking animation */
+}
+
+.typing-indicator span:nth-child(1) { /* First dot delay */
+  animation-delay: 0s; /* No delay */
+}
+.typing-indicator span:nth-child(2) { /* Second dot delay */
+  animation-delay: 0.2s; /* 0.2s delay */
+}
+.typing-indicator span:nth-child(3) { /* Third dot delay */
+  animation-delay: 0.4s; /* 0.4s delay */
+}
+
+@keyframes blink { /* Keyframes for blinking animation */
+  0% { /* Start of animation */
+    opacity: 0.2; /* Low opacity */
+  }
+  20% { /* 20% through animation */
+    opacity: 1; /* Full opacity */
+  }
+  100% { /* End of animation */
+    opacity: 0.2; /* Low opacity */
+  }
+}
+
+.session-controls { /* Styles for session controls */
+  display: flex; /* Uses flexbox layout */
+  gap: 8px; /* Space between items */
+  margin-top: 8px; /* Top margin */
+  justify-content: center; /* Centers items */
+}
+
+.session-controls select { /* Styles for session select dropdown */
+  padding: 4px 8px; /* Padding inside */
+  border-radius: 6px; /* Rounded corners */
+  border: none; /* No border */
+  outline: none; /* Removes outline */
+}
+
+.new-session-btn:hover { /* Hover styles for new session button */
+  opacity: 0.9; /* Slightly transparent */
+}
+
+.message { /* Animation for messages */
+  animation: fadeIn 0.25s ease-in; /* Fade in animation */
+}
+
+@keyframes fadeIn { /* Keyframes for fade in animation */
+  from { /* Start state */
+    opacity: 0; /* Invisible */
+    transform: translateY(4px); /* Slightly below */
+  }
+  to { /* End state */
+    opacity: 1; /* Visible */
+    transform: translateY(0); /* Normal position */
+  }
+}
+
+.start-over-btn { /* Styles for start over button */
+  background: transparent; /* Transparent background */
+  border: 1px solid #f9b233; /* Yellow border */
+  color: #f9b233; /* Yellow text */
+  padding: 4px 10px; /* Padding inside */
+  border-radius: 6px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor */
+  font-size: 12px; /* Small font size */
+}
+
+.start-over-btn:hover { /* Hover styles for start over button */
+  background: #f9b233; /* Yellow background */
+  color: #000; /* Black text */
+}
+
+.new-session-btn:hover { /* Hover styles for new session button */
+  background: #f9b233; /* Yellow background */
+  color: #000; /* Black text */
+}
+
+
+
+/* Shell wraps chat + peek tab */
+.chat-shell {
+  position: relative;
+}
+
+
+/* Peek tab */
+.new-session-peek {
+  position: absolute;
+  top: 10px;                 /* aligns with header */
+  left: 0;
+
+  height: 40px;
+  padding: 0 14px 0 10px;
+  background: #f9b233;
+  color: #000;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border-radius: 20px 20px 20px 20px;
+  border: none;
+  cursor: pointer;
+
+  /* hide behind chat */
+  transform: translateX(-20%);
+  transition: transform 0.35s ease;
+
+  z-index: 1; /* BELOW chat */
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Reveal OUTWARDS */
+.new-session-peek:hover {
+  transform: translateX(-100%);
+}
+
+.new-session-peek .plus {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.new-session-peek .label {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+
+/* ===== SESSION PEEK STACK ===== */
+
+.session-peek {
+  position: absolute;
+  top: 15px;
+  left: 0;
+
+  z-index: 1;
+}
+
+/* Handle (what user sees first) */
+.peek-handle {
+  height: 40px;
+  padding: 0 14px 0 10px;
+  background: #f9b233;
+  color: #000;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border-radius: 20px 0px 0px 20px;
+  cursor: pointer;
+
+  transform: translateX(-25%);
+  transition: transform 0.35s ease;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.peek-handle .plus {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.peek-handle .label {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Session stack (hidden initially) */
+.session-stack {
+  margin-top: 5px;
+  padding: 8px;
+  background: transparent;
+
+  border-radius: 12px 12px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+/* Reveal both on hover */
+.session-peek:hover .peek-handle {
+  transform: translateX(-100%);
+}
+
+.session-peek:hover .session-stack {
+  transform: translateX(-100%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Individual session buttons */
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #2e2e2e;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-6px);
+  animation: sessionIn 0.25s ease forwards;
+}
+
+.session-item:hover {
+  background: #3a3a3a;
+}
+
+.session-item.active {
+  background: #f9b233;
+  color: #000;
+  font-weight: 600;
+}
+
+
+/* Session item layout */
+
+
+/* Session name */
+.session-name {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* Delete button */
+.delete-session-btn {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+/* Show delete only on hover */
+.session-item:hover .delete-session-btn {
+  opacity: 1;
+}
+
+/* Danger affordance */
+.delete-session-btn:hover {
+  color: #ff4d4d;
+}
+
+/* Active session override */
+.session-item.active {
+  background: #f9b233;
+  color: #000;
+  font-weight: 600;
+}
+
+.session-item.active .delete-session-btn {
+  color: #000;
+}
+
+
+.session-stack {
+  transition-delay: 0.08s;
+}
+
+.session-peek:hover .session-stack {
+  transition-delay: 0s;
+}
+
+.session-item:nth-child(1) { animation-delay: 0.1s; }
+.session-item:nth-child(2) { animation-delay: 0.15s; }
+.session-item:nth-child(3) { animation-delay: 0.2s; }
+.session-item:nth-child(4) { animation-delay: 0.25s; }
+
+@keyframes sessionIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.session-item:hover {
+  transform: scale(1.01);
+}
+
+.delete-session-btn:active {
+  transform: scale(0.9);
+}
+
+.peek-handle:hover {
+  filter: brightness(0.95);
+}
