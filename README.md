@@ -1,5 +1,3 @@
-# ✅ `travel-chatbot-ui` — PROFESSIONAL README
-
 ```md
 # Travel Chatbot UI
 
